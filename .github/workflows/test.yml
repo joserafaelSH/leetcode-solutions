@@ -1,0 +1,44 @@
+name: Test changed solutions
+
+on:
+  push:
+    paths: ["problems/**/*.rs"]
+  pull_request:
+    paths: ["problems/**/*.rs"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # full history, needed to diff against the previous commit
+
+      - name: Test changed solutions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+
+          # New branch or force push: there is no usable base, so compare
+          # against the empty tree, which tests every solution.
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE="$(git hash-object -t tree /dev/null)"
+          fi
+
+          # Added or modified solution files (deleted ones are skipped).
+          changed="$(git diff --name-only --diff-filter=d "$BASE" HEAD -- ':(glob)problems/**/solution*.rs')"
+
+          if [ -z "$changed" ]; then
+            echo "No solution files changed."
+            exit 0
+          fi
+
+          failed=0
+          while IFS= read -r file; do
+            ./scripts/test.sh "$file" || failed=1
+          done <<< "$changed"
+          exit "$failed"
