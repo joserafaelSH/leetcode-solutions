@@ -68,3 +68,63 @@ which one the input constraints allow is what makes the O(1) space solution poss
 - Sorting (this solution): O(n log n + m log m) time, O(n + m) space.
 - Space lesson: "constant" is about how memory grows, not how many containers there
   are. Two arrays whose size follows the input are O(n + m).
+
+---
+
+# Solution 2: frequency count
+
+[`solution_2.rs`](solution_2.rs)
+
+## My approach
+
+The idea is to count the frequency of each value using constant space, by creating an
+array for the 26 characters. With `char - b'a'` we can normalize the ASCII values of
+`a`–`z` into a 0–25 range. At the end, if any position has a non-zero value, the
+strings are not anagrams.
+
+## Complexity
+
+|       | My answer | Correct | Why |
+|-------|-----------|---------|-----|
+| Time  | O(n)      | O(n)    | Correct: one pass over both strings, then 26 checks. `n` is the string length. |
+| Space | O(1)      | O(1)    | Correct: the array always has 26 slots, and `bytes()` doesn't copy the strings. |
+
+## Code analysis
+
+- `s.len() != t.len()` rejects different lengths in O(1). It is also required for
+  correctness, because `zip` stops at the shorter string and would ignore the rest.
+- `[0i32; 26]` is a fixed-size array on the stack, one counter per lowercase letter.
+- `s.bytes().zip(t.bytes())` walks both strings together without allocating.
+- `(a - b'a') as usize` maps `a`–`z` to indexes 0–25.
+- Adding for `s` and subtracting for `t` lets one array compare both frequencies.
+- `count.iter().all(|&c| c == 0)` is true only if every letter balanced out.
+
+## Rust review
+
+**Date:** 2026-12-03 · **Score:** 9/10 (solution 1: 6/10)
+
+| Category       | Score | Why |
+|----------------|:-----:|-----|
+| Correctness    | 3/3   | All tests pass; right for every input within the lowercase English constraint. |
+| Complexity     | 2/2   | O(n) time, O(1) space: optimal. |
+| Idiomatic Rust | 3/3   | Fixed-size array, `bytes` + `zip`, no allocations, `all` for the final check. |
+| Readability    | 1/2   | Clear flow, but the lowercase assumption and the role of the length check aren't written down. |
+
+### Improvement points
+
+1. Add a short comment saying the input must be `a`–`z`; any other byte makes the function panic.
+2. Add a comment that the length check is needed because `zip` truncates, so nobody removes it as "just an optimization".
+
+### Rust concept to study
+
+**How `zip` and fixed-size arrays behave.** `zip` ends as soon as either iterator
+ends, and array indexing is bounds-checked, so a bad index panics instead of reading
+other memory. Both shape what this solution must guarantee.
+[Iterator::zip](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.zip)
+
+## Notes
+
+- Compared with solution 1: O(n log n) time and O(n) space become O(n) and O(1).
+- The trade-off is generality: sorting works with any Unicode text, this version only
+  with lowercase English letters. A `HashMap<char, i32>` would handle Unicode in O(n)
+  average time.
