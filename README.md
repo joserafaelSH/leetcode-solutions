@@ -16,7 +16,7 @@ by **topic** and **difficulty**, and comes with:
 <!-- PROGRESS:START -->
 | Topic | 🟢 Easy | 🟡 Medium | 🔴 Hard | Total |
 |---|:-:|:-:|:-:|:-:|
-| [Arrays & Hashing](problems/01-arrays-and-hashing) | 1 | 0 | 0 | 1 |
+| [Arrays & Hashing](problems/01-arrays-and-hashing) | 2 | 0 | 0 | 2 |
 | [Two Pointers](problems/02-two-pointers) | 0 | 0 | 0 | 0 |
 | [Sliding Window](problems/03-sliding-window) | 0 | 0 | 0 | 0 |
 | [Stack](problems/04-stack) | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ by **topic** and **difficulty**, and comes with:
 | [Intervals](problems/16-intervals) | 0 | 0 | 0 | 0 |
 | [Math & Geometry](problems/17-math-and-geometry) | 0 | 0 | 0 | 0 |
 | [Bit Manipulation](problems/18-bit-manipulation) | 0 | 0 | 0 | 0 |
-| **Total** | **1** | **0** | **0** | **1** |
+| **Total** | **2** | **0** | **0** | **2** |
 <!-- PROGRESS:END -->
 
 ## 📁 Repository structure
@@ -70,6 +70,7 @@ Problem folders are named `<LeetCode number>-<slug>` (zero-padded so they sort c
 | # | Problem | Difficulty | Solution |
 |--:|---|---|---|
 | 217 | [Contains Duplicate](problems/01-arrays-and-hashing/easy/0217-contains-duplicate) | 🟢 Easy | [Rust](problems/01-arrays-and-hashing/easy/0217-contains-duplicate/solution.rs) |
+| 242 | [Valid Anagram](problems/01-arrays-and-hashing/easy/0242-valid-anagram) | 🟢 Easy | [Rust](problems/01-arrays-and-hashing/easy/0242-valid-anagram/solution.rs) |
 <!-- INDEX:END -->
 
 ## 🛠️ Workflow
